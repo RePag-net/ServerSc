@@ -156,7 +156,6 @@ void __vectorcall frAufgabeIntern(COProtokollServer* pRePagServer, USHORT& usAuf
 				case CS_DBSTARTOPTIMIERUNG         : vServer->DBStartOptimierung(pRePagServer); break;
 				case CS_DBAUSGLEICHEN              : vServer->DBAusgleichen(pRePagServer); break;
         case CS_CORECONNECT                : vServer->CoreConnect(pRePagServer); break;
-        case CS_DBENCRYPTINITAL            : vServer->DBEncryptInital(pRePagServer); break;
 		     
 				default : asEintrag ="Unbekannte interne Aufgabe von "; ZeroMem(c46IPBuffer, 46);
 					        if(!pRePagServer->bIPV6) asEintrag += inet_ntop(AF_INET, &((sockaddr_in*)pRePagServer->pstSockAdresse->vbSockaddr)->sin_addr, c46IPBuffer, 16);
@@ -209,6 +208,8 @@ void __vectorcall frAufgabeExtern(COProtokollServer* pRePagServer, USHORT& usAuf
 //-------------------------------------------------------------------------------------------------------------------------------------------
 bool __vectorcall COServer::COServerV(_In_ bool bInit, _In_ bool bDoppelA, _In_ bool bServer_2A, _In_z_ char* c6AusgleichenA, _In_z_ char* c6OptimierenA)
 {
+  //Sleep(10000);
+
   BDoppel = bDoppelA; bServer_2 = bServer_2A;
 	MemCopy(c6Ausgleichen, c6AusgleichenA, 6); MemCopy(c6Optimieren, c6OptimierenA, 6);
 
@@ -626,7 +627,7 @@ void __vectorcall COServer::DBTabelleLesen(COProtokollServer* pRePagServer)
     BYTE ucTabelle;
     pRePagServer->Lese(&ucTabelle, BY_BYTE);
     switch(ucTabelle){
-
+      case TAB_TEST: pRePagServer->NeueSendung(); TabTest(pRePagServer); break;
 
 
 

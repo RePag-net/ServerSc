@@ -36,6 +36,8 @@ class COServer : public COBasisServer
 private: 
 	void __vectorcall DBTabelleLesen(COProtokollServer* pRePagServer);
 
+	void __vectorcall TabTest(COProtokollServer* pRePagServer);
+
 protected:
 
 public:

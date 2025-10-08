@@ -239,7 +239,7 @@ void _tmain(int argc, TCHAR *argv[])
 
 						//}
 						ULONG ulTemp = StrLength(szPath) - 13;
-						MemCopy(&szPath[ulTemp], "\Database", 9); szPath[ulTemp += 9] = 0;
+						MemCopy(&szPath[ulTemp], "\\Database", 9); szPath[ulTemp += 9] = 0;
 						RegSetValueEx(hSchlussel, "DatabasePath", 0, REG_SZ, (PBYTE)szPath, ulTemp);
 						printf("DatabasePath: "); printf(szPath); printf("\n");
 					}
@@ -336,7 +336,7 @@ void _tmain(int argc, TCHAR *argv[])
 						printf("Server_2: False\n");
 
 						ULONG ulTemp = StrLength(cPfad_Ziel) - 12;
-						//MemCopy(&cPfad_Ziel[ulTemp], "\Database", 9); cPfad_Ziel[ulTemp += 9] = 0;
+						//MemCopy(&cPfad_Ziel[ulTemp], "\\Database", 9); cPfad_Ziel[ulTemp += 9] = 0;
 						MemCopy(cPfad_Ziel, "C:\\Daten\\Server\\", 17); cPfad_Ziel[17] = 0;
 						RegSetValueEx(hSchlussel, "DatabasePath", 0, REG_SZ, (PBYTE)cPfad_Ziel, ulTemp);
 						printf("DatabasePath: "); printf(cPfad_Ziel); printf("\n");

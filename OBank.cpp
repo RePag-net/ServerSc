@@ -28,3 +28,23 @@ SOFTWARE.
 #include "OServer.h"
 #include "TServer.h"
 //------------------------------------------------------------------------------------------------------------------------------------------
+void __vectorcall COServer::TabTest(COProtokollServer* pRePagServer)
+{
+	BYTE ucTemp = TAB_TEST; pRePagServer->Schreibe(&ucTemp, BY_BYTE);
+	BYTE ucSpalten = TabSpaltenAnzahl(TAB_TEST); pRePagServer->Schreibe(&ucSpalten, BY_BYTE);
+	ucTemp = 0; pRePagServer->Schreibe(&ucTemp, BY_BYTE);
+	pRePagServer->Schreibe(TabStatusSpalten(TAB_TEST), TabSpaltenAnzahl(TAB_TEST));
+	for(ucTemp = 0; ucTemp < ucSpalten; ucTemp++) pRePagServer->Schreibe(&ucTemp, BY_BYTE);
+
+	void* pvDatenSatz = ErsterDatenSatz(TAB_TEST);
+	while(pvDatenSatz){
+		FeldWert(TAB_BENUTZER, pvDatenSatz, SPL_TEST_ULTEST, pRePagServer);
+		FeldWert(TAB_BENUTZER, pvDatenSatz, SPL_TEST_SSTEST, pRePagServer);
+		FeldWert(TAB_BENUTZER, pvDatenSatz, SPL_TEST_ZTEST, pRePagServer);
+		FeldWert(TAB_BENUTZER, pvDatenSatz, SPL_TEST_K4TEST, pRePagServer);
+		NachsterDatenSatz(TAB_BENUTZER, pvDatenSatz);
+	}
+	DatenSatzEnde(TAB_BENUTZER);
+	if(pRePagServer->ucInfo) FehlerEintrag(pBasisServer->asName, "Fehler bei TabTest", pRePagServer->ucInfo);
+}
+//-------------------------------------------------------------------------------------------------------------------------------------------
